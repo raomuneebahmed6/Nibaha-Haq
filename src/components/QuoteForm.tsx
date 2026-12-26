@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2, ArrowRight } from "lucide-react";
 import { services } from "@/lib/data/services";
+import { siteConfig } from "@/lib/site-config";
 import { Button } from "@/components/ui/Button";
 
 const budgetRanges = [
@@ -22,7 +23,9 @@ export function QuoteForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("submitting");
-    await new Promise((resolve) => setTimeout(resolve, 700));
+    const data = new FormData(event.currentTarget);
+    const body = Array.from(data.entries()).map(([k, v]) => `${k}: ${String(v)}`).join("\n");
+    window.location.href = `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(body)}`;
     setStatus("success");
     event.currentTarget.reset();
   }

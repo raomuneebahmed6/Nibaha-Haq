@@ -75,10 +75,11 @@ export interface BlogPost {
   excerpt: string;
   author: string;
   date: string;
+  updated?: string;
   category: string;
   readTime: string;
-  image: string;
-  content: string[];
+  wordCount: number;
+  content: string; // markdown
   relatedPosts: string[];
 }
 

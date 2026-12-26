@@ -62,16 +62,20 @@ export default function ContactPage() {
                       {siteConfig.contact.email}
                     </a>
                   </li>
-                  <li className="flex items-start gap-3">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    <a href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`} className="hover:text-primary">
-                      {siteConfig.contact.phone}
-                    </a>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    <span>{siteConfig.contact.addressPlaceholder}</span>
-                  </li>
+                  {siteConfig.contact.phone ? (
+                    <li className="flex items-start gap-3">
+                      <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                      <a href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`} className="hover:text-primary">
+                        {siteConfig.contact.phone}
+                      </a>
+                    </li>
+                  ) : null}
+                  {siteConfig.contact.address ? (
+                    <li className="flex items-start gap-3">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                      <span>{siteConfig.contact.address}</span>
+                    </li>
+                  ) : null}
                 </ul>
               </div>
 

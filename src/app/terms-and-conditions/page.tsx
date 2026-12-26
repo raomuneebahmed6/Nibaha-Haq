@@ -16,7 +16,7 @@ export default function TermsPage() {
       <PageHero
         eyebrow="Legal"
         title="Terms & Conditions"
-        description="Last updated: [Add Date]"
+        description="Last updated: 26 December 2026"
         breadcrumbs={[{ label: "Terms & Conditions" }]}
       />
       <section className="py-16 sm:py-20">
@@ -24,8 +24,7 @@ export default function TermsPage() {
           <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed text-ink/70 sm:text-base">
             <p>
               These Terms and Conditions govern your use of the {siteConfig.legalName} website and
-              services. This is a general placeholder document structured so it can be updated
-              with business-specific legal details.
+              services.
             </p>
 
             <div>

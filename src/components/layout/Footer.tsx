@@ -76,14 +76,18 @@ export function Footer() {
             <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
             {siteConfig.contact.email}
           </a>
-          <a href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`} className="flex items-center gap-2 hover:text-white">
-            <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-            {siteConfig.contact.phone}
-          </a>
-          <span className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
-            {siteConfig.contact.addressPlaceholder}
-          </span>
+          {siteConfig.contact.phone ? (
+            <a href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`} className="flex items-center gap-2 hover:text-white">
+              <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+              {siteConfig.contact.phone}
+            </a>
+          ) : null}
+          {siteConfig.contact.address ? (
+            <span className="flex items-center gap-2">
+              <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+              {siteConfig.contact.address}
+            </span>
+          ) : null}
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row">

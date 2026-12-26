@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck, Handshake, LineChart as LineChartIcon, GraduationCap } from "lucide-react";
 import { Hero } from "@/components/sections/Hero";
-import { StatsSection } from "@/components/StatsSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Container } from "@/components/ui/Container";
 import { ServiceGrid } from "@/components/ServiceGrid";
 import { CourseCard } from "@/components/CourseCard";
 import { PortfolioCard } from "@/components/PortfolioCard";
-import { TestimonialCard } from "@/components/TestimonialCard";
+import { BlogCard } from "@/components/BlogCard";
 import { FAQ } from "@/components/FAQ";
 import { CTASection } from "@/components/CTASection";
 import { ButtonLink } from "@/components/ui/Button";
@@ -17,7 +16,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { services } from "@/lib/data/services";
 import { courses } from "@/lib/data/courses";
 import { portfolioItems } from "@/lib/data/portfolio";
-import { testimonials } from "@/lib/data/testimonials";
+import { blogPosts } from "@/lib/data/blog";
 import { homeFaqs } from "@/lib/data/faqs";
 import { processSteps, whyChooseUs } from "@/lib/data/homepage";
 import { siteConfig } from "@/lib/site-config";
@@ -161,9 +160,6 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Results / statistics */}
-      <StatsSection />
-
       {/* Portfolio preview */}
       <section className="py-20 sm:py-24">
         <Container>
@@ -208,17 +204,24 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-20 sm:py-24">
+      {/* Latest guides */}
+      <section className="bg-surface py-20 sm:py-24">
         <Container>
           <SectionHeading
-            eyebrow="Client Feedback"
-            title="What It's Like to Work With Us"
+            eyebrow="From the Blog"
+            title="Latest Digital Marketing Guides"
+            description="Practical, step-by-step articles on SEO, local search, paid ads and web performance."
           />
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {testimonials.map((testimonial, index) => (
-              <TestimonialCard key={testimonial.name} testimonial={testimonial} index={index} />
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {blogPosts.slice(0, 3).map((post, index) => (
+              <BlogCard key={post.slug} post={post} index={index} />
             ))}
+          </div>
+          <div className="mt-10 text-center">
+            <ButtonLink href="/blog" variant="outline-dark">
+              Browse all guides
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </ButtonLink>
           </div>
         </Container>
       </section>

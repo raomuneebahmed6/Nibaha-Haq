@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/lib/site-config";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { AdSenseScript } from "@/components/ads/AdSenseScript";
+import { CookieNotice } from "@/components/CookieNotice";
 
-const bodyFont = Inter({
+const bodyFont = DM_Sans({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
 });
 
-const headingFont = Space_Grotesk({
+const headingFont = Fraunces({
   variable: "--font-heading",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
@@ -28,9 +30,6 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: siteConfig.keywords,
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     url: siteConfig.url,
@@ -46,6 +45,14 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  verification: {
+    google: siteConfig.gscVerification || undefined,
+    other: siteConfig.bingVerification ? { "msvalidate.01": siteConfig.bingVerification } : undefined,
+  },
+  alternates: {
+    types: { "application/rss+xml": `${siteConfig.url}/feed.xml` },
   },
 };
 
@@ -66,11 +73,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     "@type": "WebSite",
     name: siteConfig.name,
     url: siteConfig.url,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${siteConfig.url}/blog?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   };
 
   return (
@@ -88,11 +90,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
+        <AdSenseScript />
         <Navbar />
         <main id="main-content" className="flex-1">
           {children}
         </main>
         <Footer />
+        <CookieNotice />
       </body>
     </html>
   );

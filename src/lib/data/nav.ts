@@ -38,7 +38,9 @@ export const footerLinks = {
   resources: [
     { label: "Get a Quote", href: "/get-a-quote" },
     { label: "Blog", href: "/blog" },
+    { label: "Editorial Policy", href: "/editorial-policy" },
     { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Disclaimer", href: "/disclaimer" },
     { label: "Terms & Conditions", href: "/terms-and-conditions" },
   ],
 };
